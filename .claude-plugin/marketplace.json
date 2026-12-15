@@ -1,0 +1,13 @@
+{
+  "name": "meridian-flow-plugin",
+  "owner": {
+    "name": "Meridian Flow"
+  },
+  "plugins": [
+    {
+      "name": "meridian-flow",
+      "source": "./",
+      "description": "Connect your coding agent to Meridian Flow Spaces over MCP."
+    }
+  ]
+}

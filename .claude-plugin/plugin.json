@@ -1,0 +1,11 @@
+{
+  "name": "meridian-flow",
+  "description": "Read and edit documents in your Meridian Flow Spaces over MCP.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Meridian Flow"
+  },
+  "repository": "https://github.com/haowjy/meridian-flow-plugin",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

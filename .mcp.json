@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meridian-flow": {
+      "type": "http",
+      "url": "https://app.meridian-flow.com/mcp"
+    }
+  }
+}
