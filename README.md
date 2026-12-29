@@ -15,5 +15,5 @@ Your app uses its own agents and skills. To let it start Meridian Flow's agents 
 ## What's included
 
 - **Remote MCP server (`.mcp.json`)**: Connects to `https://studio.meridian-flow.com/mcp` using Streamable HTTP + OAuth.
-- **Meridian Flow skill (`skills/meridian-flow/SKILL.md`)**: Has every session and subagent open a Space first (checking `meridian.toml`), under its own agent name so it gets that Agent's permissions. Teaches it to read/edit chapters and notes, import local files, and respect your Draft / Auto-apply mode.
+- **Meridian Flow skill (`skills/meridian-flow/SKILL.md`)**: Has every session and subagent open a Space first (checking `meridian.toml`), under its own agent name so it gets that Agent's permissions.
 - **Claude Code plugin manifest (`.claude-plugin/`)**: One-step install for Claude Code.
