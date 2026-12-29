@@ -78,12 +78,14 @@ codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=f
 
 In OpenCode, put the same address in `url`. Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly.
 
-### Optional: apply your Space's Agent settings
+### Permissions for each agent
 
-Your Space can have Agents with the same names as your own, and Flow can apply their settings to yours. Your `explorer` then can't edit, and when your `reader-sim` (a first-time reader) reads a chapter, the comments in it are left out. It can still find them by searching, and open your story notes, so tell it what to read. To turn this on, add these lines to `AGENTS.md` in the folder your agents run in, with your Space's slug (`space_list` shows it):
+The skill has each of your agents open the Space under its own name. If the Space has an Agent by that name, Flow applies that Agent's settings: `explorer` can't edit, and when `reader-sim` (a first-time reader) reads a chapter, the comments in it are left out. It can still find them by searching, and open your story notes, so tell it what to read. An agent with no match can use every tool.
+
+If your subagents don't load skills, add this to `AGENTS.md` (or `CLAUDE.md`) in the folder they run in:
 
 ```markdown
-At the start of a session that works on the story, call Flow's `space_open` with `space: "<space-slug>"` and `agent` set to your own agent name, and pass the `chat` it returns on every Flow call. If the Space has no Agent by that name, leave `agent` out.
+Before working on the story, load the `meridian-flow` skill and follow it, in every session and subagent.
 ```
 
 ---
