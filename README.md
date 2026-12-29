@@ -10,7 +10,7 @@ Paste this into your coding agent:
 
 Or follow [INSTALL.md](INSTALL.md) manually.
 
-Your app uses its own agents and skills. To let it start Meridian Flow's agents too, see [Agents and skills](INSTALL.md#agents-and-skills).
+Your app gets your Space's starting Agent and its writing skills. To let it start Meridian Flow's agents too, see [Agents and skills](INSTALL.md#agents-and-skills).
 
 ## What's included
 
