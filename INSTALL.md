@@ -25,7 +25,7 @@ This guide connects your coding agent to [Meridian Flow](https://studio.meridian
    claude mcp add --transport http meridian-flow https://studio.meridian-flow.com/mcp
    ```
 2. Install the skill (optional, recommended) by copying `skills/meridian-flow/SKILL.md` from this repo to `~/.claude/skills/meridian-flow/SKILL.md`.
-3. Tell the user to run `/mcp` in Claude Code to approve access in their browser.
+3. Run `/mcp` in Claude Code to approve access in your browser.
 
 ---
 
@@ -64,7 +64,7 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ## Agents and skills of your own
 
-A setup that starts its own agents and loads its own skills, such as [Meridian CLI](https://github.com/haowjy/meridian-cli) with [creative-writing-skills](https://github.com/haowjy/creative-writing-skills), doesn't need Flow's. Connect it to this address instead, in quotes so your shell keeps the `?`:
+A setup that starts its own agents and loads its own skills, such as [Meridian CLI](https://github.com/haowjy/meridian-cli) with [creative-writing-skills](https://github.com/haowjy/creative-writing-skills), doesn't need Flow's agents and skills. Connect it to this address instead, in quotes so your shell keeps the `?`:
 
 ```bash
 # Claude Code
@@ -74,13 +74,13 @@ claude mcp add --transport http meridian-flow "https://studio.meridian-flow.com/
 codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=local"
 ```
 
-In OpenCode, put the same address in `url`. Sign-in works the same way.
+In OpenCode, put the same address in `url`. Sign-in works the same way, and so does the skill in this repo.
 
-Flow then leaves out its `spawn` and `skill` tools and doesn't list its subagents or skills. Everything else stays, including `bash`, which runs over your Space's files, and the `thread_*` tools. Connect one address or the other: with both, your agent sees every tool twice. In Claude Code, that means adding the server directly (Option B) rather than installing the plugin, which connects to the standard address.
+Flow then leaves out its `spawn` and `skill` tools and doesn't list its subagents or skills. Everything else stays, including `bash`, which runs over your Space's files, and the tools for reading and messaging Flow chats. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly.
 
-### Optional: have Flow apply each agent's limits
+### Optional: apply your Space's Agent settings
 
-Flow can also apply the settings of the Agent with the same name in your Space: `explorer` can't edit, and `read` leaves the comments in a chapter's text out for `reader-sim`. That doesn't stop an agent from opening your story notes, so still tell a blind reader what to read. To turn it on, add this to your project's `AGENTS.md`, with your Space's slug:
+Your Space can have Agents with the same names as your own, and Flow can apply their settings to yours. Your `explorer` then can't edit, and when your `reader-sim` (a first-time reader) reads a chapter, the comments in it are left out. It can still find them by searching, and open your story notes, so tell it what to read. To turn this on, add these lines to `AGENTS.md` in the folder your agents run in, with your Space's slug (`space_list` shows it):
 
 ```markdown
 At the start of a session that works on the story, call Flow's `space_open` with `space: "<space-slug>"` and `agent` set to your own agent name, and pass the `chat` it returns on every Flow call. If the Space has no Agent by that name, leave `agent` out.
