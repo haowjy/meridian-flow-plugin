@@ -10,7 +10,7 @@ Paste this into your coding agent:
 
 Or follow [INSTALL.md](INSTALL.md) manually.
 
-If your setup already starts its own agents and loads its own skills, such as [Meridian CLI](https://github.com/haowjy/meridian-cli) with [creative-writing-skills](https://github.com/haowjy/creative-writing-skills), connect to `https://studio.meridian-flow.com/mcp?agents=local` instead. See [Agents and skills of your own](INSTALL.md#agents-and-skills-of-your-own).
+Your app uses its own agents and skills. To let it start Meridian Flow's agents too, see [Agents and skills](INSTALL.md#agents-and-skills).
 
 ## What's included
 

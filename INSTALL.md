@@ -62,21 +62,21 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ---
 
-## Agents and skills of your own
+## Agents and skills
 
-A setup that starts its own agents and loads its own skills, such as [Meridian CLI](https://github.com/haowjy/meridian-cli) with [creative-writing-skills](https://github.com/haowjy/creative-writing-skills), doesn't need Flow's agents and skills. Connect it to this address instead, in quotes so your shell keeps the `?`:
+Your app uses its own agents and skills, such as those in [creative-writing-skills](https://github.com/haowjy/creative-writing-skills). It can read your Meridian Flow chats, but it doesn't start replies in Flow, and its own replies don't use your Flow credits. On a paid plan, commands it runs with `bash` use credits, as they do in a Flow chat.
+
+To let your app also start Flow's agents, message your Flow chats and load Flow's skills, connect it to this address instead, in quotes so your shell keeps the `?`:
 
 ```bash
 # Claude Code
-claude mcp add --transport http meridian-flow "https://studio.meridian-flow.com/mcp?agents=local"
+claude mcp add --transport http meridian-flow "https://studio.meridian-flow.com/mcp?agents=flow"
 
 # Codex
-codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=local"
+codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
 ```
 
-In OpenCode, put the same address in `url`. Sign-in works the same way, and so does the skill in this repo.
-
-Flow then leaves out its `spawn` and `skill` tools and doesn't list its subagents or skills. Everything else stays, including `bash`, which runs over your Space's files, and the tools for reading and messaging Flow chats. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly.
+In OpenCode, put the same address in `url`. Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly.
 
 ### Optional: apply your Space's Agent settings
 
