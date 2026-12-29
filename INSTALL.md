@@ -80,7 +80,7 @@ Flow then leaves out its `spawn` and `skill` tools and doesn't list its subagent
 
 ### Optional: have Flow apply each agent's limits
 
-Flow can hold each of your agents to the limits of the Agent with the same name in your Space, so a blind reader sees the prose without your notes and a reviewer can't edit. Add this to your project's `AGENTS.md`, with your Space's slug:
+Flow can also apply the settings of the Agent with the same name in your Space: `explorer` can't edit, and `read` leaves the comments in a chapter's text out for `reader-sim`. That doesn't stop an agent from opening your story notes, so still tell a blind reader what to read. To turn it on, add this to your project's `AGENTS.md`, with your Space's slug:
 
 ```markdown
 At the start of a session that works on the story, call Flow's `space_open` with `space: "<space-slug>"` and `agent` set to your own agent name, and pass the `chat` it returns on every Flow call. If the Space has no Agent by that name, leave `agent` out.
