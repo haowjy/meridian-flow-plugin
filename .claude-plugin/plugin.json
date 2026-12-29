@@ -1,7 +1,7 @@
 {
   "name": "meridian-flow",
   "description": "Read and edit documents in your Meridian Flow Spaces over MCP.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Meridian Flow"
   },
