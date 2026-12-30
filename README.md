@@ -1,6 +1,6 @@
 # Meridian Flow Plugin
 
-Connect Claude Code, Codex, OpenCode, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
+Connect Claude Code, Codex, OpenCode, Antigravity, Pi, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
 
 ## Quick setup
 
@@ -8,7 +8,7 @@ Paste this into your coding agent:
 
 > Set up Meridian Flow in this coding agent using the guide at https://github.com/haowjy/meridian-flow-plugin/blob/main/INSTALL.md. Install the Meridian Flow plugin, then start the Meridian Flow MCP sign-in so I can approve it in my browser.
 
-Or follow [INSTALL.md](INSTALL.md) manually.
+Or follow [INSTALL.md](INSTALL.md) manually. With [Mars](https://github.com/haowjy/mars-agents) or Meridian, run `mars add haowjy/meridian-flow-plugin` ([details](INSTALL.md#meridian-or-mars)).
 
 Your app gets your Space's starting Agent and its writing skills. To let it start Meridian Flow's agents too, see [Agents and skills](INSTALL.md#agents-and-skills).
 
@@ -16,4 +16,4 @@ Your app gets your Space's starting Agent and its writing skills. To let it star
 
 - **Remote MCP server (`.mcp.json`)**: Connects to `https://studio.meridian-flow.com/mcp` using Streamable HTTP + OAuth.
 - **Meridian Flow skill (`skills/meridian-flow/SKILL.md`)**: Has every session and subagent open a Space first (checking `meridian.toml`), under its own agent name so it gets that Agent's permissions.
-- **Claude Code plugin manifest (`.claude-plugin/`)**: One-step install for Claude Code.
+- **Claude Code plugin manifest (`.claude-plugin/`)**: One-step install for Claude Code. Mars reads the same manifest, so there is no separate `mars.toml`.
