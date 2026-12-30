@@ -64,9 +64,9 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ## Agents and skills
 
-Your app uses its own agents and skills, such as those in [creative-writing-skills](https://github.com/haowjy/creative-writing-skills). It can read your Meridian Flow chats, but it doesn't start replies in Flow, and its own replies don't use your Flow credits. On a paid plan, commands it runs with `bash` use credits, as they do in a Flow chat.
+Your app opens a Space as that Space's starting Agent, such as Spark for a book, and can load its writing skills, so there is nothing else to install. To work without them, ask your app to open the Space with "No Agent". It can read your Meridian Flow chats, but it doesn't start replies in Flow, and its own replies don't use your Flow credits. On a paid plan, commands it runs with `bash` use credits, as they do in a Flow chat.
 
-To let your app also start Flow's agents, message your Flow chats and load Flow's skills, connect it to this address instead, in quotes so your shell keeps the `?`:
+To let your app also start Flow's agents and message your Flow chats, connect it to this address instead, in quotes so your shell keeps the `?`:
 
 ```bash
 # Claude Code
