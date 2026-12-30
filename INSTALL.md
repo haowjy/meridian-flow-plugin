@@ -13,9 +13,11 @@ Add Meridian Flow once in the app's settings; nothing to install on your compute
 
 ### Claude.ai and Claude Desktop
 
-1. In the sidebar, open **Plugins** (or **Customize** → **Plugins**), then **Add** → **Add marketplace** → **Add from a repository**.
-2. Enter `haowjy/meridian-flow-plugin`, leave **Sync automatically** on, and choose **Sync**.
-3. Open **Meridian flow** and choose **Add**. Sign in when Claude asks. If the **Meridian Flow** connector on the plugin's page doesn't say **Connected**, connect it there.
+![Adding the Meridian Flow plugin in Claude.ai, steps numbered](docs/images/claude-ai-add.png)
+
+1. In the sidebar, open **Plugins** (1; or **Customize** → **Plugins**), then **Add** (2) → **Add marketplace** (3) → **Add from a repository** (4).
+2. Enter `haowjy/meridian-flow-plugin` (5), leave **Sync automatically** on, and choose **Sync** (6).
+3. Open **Meridian flow** and choose **Add**. Sign in when Claude asks. The plugin should show **Added**, and its **Meridian Flow** connector **Connected** (7); if the connector isn't connected, connect it there.
 
 If you sign in to Claude Code with the same account, the plugin reaches it too.
 
