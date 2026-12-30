@@ -127,9 +127,8 @@ If you manage your agents with [Meridian](https://github.com/haowjy/meridian-cli
 # Meridian
 meridian init --link claude,codex --add haowjy/meridian-flow-plugin
 
-# Mars on its own (`init` is safe on a project that already has a mars.toml: it adds the links)
-mars init --link claude,codex
-mars add haowjy/meridian-flow-plugin
+# Mars on its own, 0.57.1 or newer (an existing project keeps the apps it already links)
+mars add haowjy/meridian-flow-plugin --link claude,codex
 ```
 
 The apps you can link are `claude`, `codex`, `opencode`, `agy` (Antigravity) and `pi`; add one later with `mars link <app>` (or `meridian mars link <app>`). The output lists a file for each app, such as `.mcp.json (MCP servers, .claude)`. If it lists none, the project links no app yet. Sessions that Meridian starts get the skill and the server too.
