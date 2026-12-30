@@ -1,6 +1,6 @@
-# Install Meridian Flow in Claude or Your Coding Agent
+# Install Meridian Flow in Claude, Gemini or Your Coding Agent
 
-This guide connects Claude.ai, Claude Desktop or your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
+This guide connects Claude.ai, Claude Desktop, Gemini or your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
 
 - **MCP endpoint:** `https://studio.meridian-flow.com/mcp`
 - **Auth:** Browser OAuth (no API key to copy). Requires a Meridian Flow account.
@@ -14,6 +14,24 @@ This guide connects Claude.ai, Claude Desktop or your coding agent to [Meridian 
 3. Open **Meridian flow** and choose **Add**. Sign in when Claude asks. If the **Meridian Flow** connector on the plugin's page doesn't say **Connected**, connect it there.
 
 If you sign in to Claude Code with the same account, the plugin reaches it too.
+
+---
+
+## Gemini
+
+![Gemini's Connectors page with the four steps circled](docs/images/gemini-connect.png)
+
+1. In Gemini's left sidebar, open **Customize** (1; under **More** if you don't see it), then the **Connectors** tab.
+2. Choose **+ Custom** (2).
+3. Paste `https://studio.meridian-flow.com/mcp` into **MCP Server URL** (3).
+4. Choose **Next** (4), sign in to Meridian Flow, and follow the prompts until Gemini shows it as connected.
+5. Optional: on the **Skills** tab, upload [`skills/meridian-flow/SKILL.md`](skills/meridian-flow/SKILL.md) so Gemini knows how to work in a Space.
+
+Custom connectors need a personal Google account; see [Google's requirements](https://support.google.com/gemini/answer/17209137). Type `@` in a chat to pick Meridian Flow, and expect Gemini to ask before each change it makes. If you didn't upload the skill, paste this at the start of a chat:
+
+```text
+Use the Meridian Flow connector for my writing. First call space_open, leaving agent out, for the Space I name (or call space_list and ask me which one). Pass the chat it returns on every other Meridian Flow call, and follow the guide that comes with it. Read and change my story with the Meridian Flow tools.
+```
 
 ---
 
