@@ -88,7 +88,7 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ## Pi
 
-Pi's package carries the skill; add the server beside it:
+Pi's package carries the skill; add the server beside it. `pi mcp add` adds it for every folder you open Pi in:
 
 ```bash
 pi install git:github.com/haowjy/meridian-flow-plugin
@@ -115,9 +115,10 @@ The apps you can link are `claude`, `codex`, `opencode`, `agy` (Antigravity) and
 
 If you already connected Meridian Flow in an app with one of the sections above, remove that first, or the app can keep the old connection beside, or instead of, this one:
 
-- Claude Code: `claude plugin uninstall meridian-flow@meridian-flow-plugin` or `claude mcp remove meridian-flow`
-- Codex: `codex plugin remove meridian-flow@meridian-flow-plugin` or `codex mcp remove meridian-flow`
-- Antigravity: `agy plugin uninstall meridian-flow`
+- Claude Code: Option A `claude plugin uninstall meridian-flow@meridian-flow-plugin`; Option B `claude mcp remove meridian-flow`
+- Codex: Option A `codex plugin remove meridian-flow@meridian-flow-plugin`; Option B `codex mcp remove meridian-flow`
+- OpenCode: delete the `meridian-flow` entry from your `opencode.json`
+- Antigravity: `agy plugin uninstall meridian-flow`, or `agy mcp remove meridian-flow` if you added the server directly
 - Pi: `pi remove git:github.com/haowjy/meridian-flow-plugin` and `pi mcp remove meridian-flow`
 
 **To also start Flow's agents** (see [Agents and skills](#agents-and-skills)), choose that address now, before you sign in: each app signs in to one address. Give the project its own server under the same name, and Mars installs yours in place of the plugin's:
@@ -152,9 +153,15 @@ claude mcp add --transport http meridian-flow "https://studio.meridian-flow.com/
 
 # Codex
 codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
+
+# Antigravity (then sign in: /mcp → meridian-flow → Authenticate)
+agy mcp add meridian-flow "https://studio.meridian-flow.com/mcp?agents=flow"
+
+# Pi (replaces the server you added; the package keeps the skill)
+pi mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
 ```
 
-In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it, and add the server directly (or, with Meridian or Mars, give the project its own server as that section shows).
+In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it and add the server directly. Removing the plugin also removes the skill, so copy `skills/meridian-flow/SKILL.md` back into the app's skills folder, as Option B does.
 
 ### Permissions for each agent
 
