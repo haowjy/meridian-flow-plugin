@@ -15,5 +15,4 @@ Your app gets your Space's starting Agent and its writing skills. To let it star
 ## What's included
 
 - **Remote MCP server (`.mcp.json`)**: Connects to `https://studio.meridian-flow.com/mcp` using Streamable HTTP + OAuth.
-- **Meridian Flow skill (`skills/meridian-flow/SKILL.md`)**: Has every session and subagent open a Space first (checking `meridian.toml`), under its own agent name so it gets that Agent's permissions.
 - **Plugin manifest (`.claude-plugin/`)**: One-step install for Claude.ai, Claude Code, Codex and Antigravity; Mars and Meridian read it too.
