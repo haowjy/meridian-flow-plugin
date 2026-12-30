@@ -27,13 +27,8 @@ If you sign in to Claude Code with the same account, the plugin reaches it too.
 2. Choose **+ Custom** (2).
 3. Paste `https://studio.meridian-flow.com/mcp` into **MCP Server URL** (3).
 4. Choose **Next** (4), sign in to Meridian Flow, and follow the prompts until Gemini shows it as connected.
-5. Optional: on the **Skills** tab, upload [`skills/meridian-flow/SKILL.md`](skills/meridian-flow/SKILL.md) so Gemini knows how to work in a Space.
 
-Custom connectors need a personal Google account; see [Google's requirements](https://support.google.com/gemini/answer/17209137). Type `@` in a chat to pick Meridian Flow, and expect Gemini to ask before each change it makes. If you didn't upload the skill, paste this at the start of a chat:
-
-```text
-Use the Meridian Flow connector for my writing. First call space_open, leaving agent out, for the Space I name (or call space_list and ask me which one). Pass the chat it returns on every other Meridian Flow call, and follow the guide that comes with it. Read and change my story with the Meridian Flow tools.
-```
+Custom connectors need a personal Google account; see [Google's requirements](https://support.google.com/gemini/answer/17209137). Type `@` in a chat to pick Meridian Flow, and expect Gemini to ask before each change it makes.
 
 ---
 
