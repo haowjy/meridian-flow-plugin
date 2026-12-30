@@ -64,32 +64,38 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ## Meridian or Mars
 
-If you manage your agents with [Mars](https://github.com/haowjy/mars-agents) (on its own, or through `meridian`, where every command below is `meridian mars ...`), install the plugin into your project once:
+If you manage your agents with [Meridian](https://github.com/haowjy/meridian-cli) or [Mars](https://github.com/haowjy/mars-agents), install the plugin once in each project folder you write from. Name the apps you use: Meridian runs only the apps a project links.
 
 ```bash
-mars init --link claude,codex           # only if the project has no mars.toml yet; name the apps you use
+# Meridian
+meridian init --link claude,codex --add haowjy/meridian-flow-plugin
+
+# Mars on its own (`init` is safe on a project that already has a mars.toml: it adds the links)
+mars init --link claude,codex
 mars add haowjy/meridian-flow-plugin
 ```
 
-Mars installs the skill and the server into every app the project links (`claude`, `codex`, `opencode`, `agy`, `pi`; add one later with `mars link <app>`). Sessions that Meridian starts use them too. Then sign in once in each app you use, from the project folder:
+The apps you can link are `claude`, `codex`, `opencode`, `agy` (Antigravity) and `pi`; add one later with `mars link <app>` (or `meridian mars link <app>`). The output lists a file for each app, such as `.mcp.json (MCP servers, .claude)`. If it lists none, the project links no app yet. Sessions that Meridian starts get the skill and the server too.
 
-| App | Sign in |
-|---|---|
-| Claude Code | Run `claude`, approve the `meridian-flow` server when asked, then `/mcp` and select **meridian-flow**. |
-| Codex | Trust the project when Codex asks (it reads `.codex/config.toml` only in trusted projects), then run `codex mcp login meridian-flow`. |
-| OpenCode | Starts sign-in itself the first time it connects. |
-| Antigravity (`agy`) | Run `agy`, then `/mcp`, select **meridian-flow** and choose **Authenticate**. Until you do, its sessions don't list the server. |
-| Pi | Trust the project when Pi asks (it reads `.pi/mcp.json` only in trusted projects), then run `pi mcp login meridian-flow`. |
+If you already connected Meridian Flow in Claude Code with Option A or B above, remove that first (`claude plugin uninstall meridian-flow@meridian-flow-plugin`, or `claude mcp remove meridian-flow`). Otherwise Claude Code keeps the old connection beside, or instead of, this one.
 
-To use the address that also starts Flow's agents (see [Agents and skills](#agents-and-skills)), give the project its own server under the same name. Mars installs yours in place of the plugin's:
+**To also start Flow's agents** (see [Agents and skills](#agents-and-skills)), choose that address now, before you sign in: each app signs in to one address. Give the project its own server under the same name, and Mars installs yours in place of the plugin's:
 
 ```bash
 mkdir -p .mars-src/mcp/meridian-flow
 echo 'url = "https://studio.meridian-flow.com/mcp?agents=flow"' > .mars-src/mcp/meridian-flow/mcp.toml
-mars sync
+mars sync    # or: meridian mars sync
 ```
 
-To make the warning that the plugin's server was skipped go away, add `exclude = ["mcp/meridian-flow"]` under `[dependencies.meridian-flow-plugin]` in `mars.toml`.
+**Then sign in once in each app,** from the project folder:
+
+| App | Sign in |
+|---|---|
+| Claude Code | Run `claude`, approve the `meridian-flow` server when asked, then `/mcp` and select **meridian-flow**. |
+| Codex | Run `codex` once and trust the folder when asked (Codex reads `.codex/config.toml` only in trusted folders), then `codex mcp login meridian-flow`. |
+| OpenCode | Starts sign-in itself the first time it connects. |
+| Antigravity (`agy`) | Run `agy`, then `/mcp`, select **meridian-flow** and choose **Authenticate**. Until you do, its sessions don't list the server. |
+| Pi | Run `pi` once and trust the folder when asked (Pi reads `.pi/mcp.json` only in trusted folders), then `pi mcp login meridian-flow`. |
 
 ---
 
@@ -107,7 +113,7 @@ claude mcp add --transport http meridian-flow "https://studio.meridian-flow.com/
 codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
 ```
 
-In OpenCode, put the same address in `url`; with Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly.
+In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code plugin connects to the standard address, so remove it if you installed it, and add the server directly (or, with Meridian or Mars, give the project its own server as that section shows).
 
 ### Permissions for each agent
 
