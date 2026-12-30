@@ -7,7 +7,11 @@ This guide connects Claude.ai, Claude Desktop, Gemini or your coding agent to [M
 
 ---
 
-## Claude.ai and Claude Desktop
+## Chat apps (web and desktop)
+
+Add Meridian Flow once in the app's settings; nothing to install on your computer.
+
+### Claude.ai and Claude Desktop
 
 1. In the sidebar, open **Plugins** (or **Customize** → **Plugins**), then **Add** → **Add marketplace** → **Add from a repository**.
 2. Enter `haowjy/meridian-flow-plugin`, leave **Sync automatically** on, and choose **Sync**.
@@ -15,9 +19,7 @@ This guide connects Claude.ai, Claude Desktop, Gemini or your coding agent to [M
 
 If you sign in to Claude Code with the same account, the plugin reaches it too.
 
----
-
-## Gemini
+### Gemini
 
 ![Gemini's Connectors page with the four steps circled](docs/images/gemini-connect.png)
 
@@ -35,9 +37,13 @@ Use the Meridian Flow connector for my writing. First call space_open, leaving a
 
 ---
 
-## Claude Code
+## Coding agents (terminal and desktop)
 
-### Option A: Install as a plugin (recommended)
+Agents that work in a folder on your computer, from a terminal or their desktop app.
+
+### Claude Code
+
+#### Option A: Install as a plugin (recommended)
 
 1. Add the marketplace and install the plugin:
    ```text
@@ -46,7 +52,7 @@ Use the Meridian Flow connector for my writing. First call space_open, leaving a
    ```
 2. Run `/mcp` in Claude Code and select **meridian-flow** to sign in in your browser.
 
-### Option B: Add the MCP server directly
+#### Option B: Add the MCP server directly
 
 1. Run:
    ```bash
@@ -55,11 +61,9 @@ Use the Meridian Flow connector for my writing. First call space_open, leaving a
 2. Install the skill (optional, recommended) by copying `skills/meridian-flow/SKILL.md` from this repo to `~/.claude/skills/meridian-flow/SKILL.md`.
 3. Run `/mcp` in Claude Code to approve access in your browser.
 
----
+### Codex
 
-## Codex
-
-### Option A: Install as a plugin (recommended)
+#### Option A: Install as a plugin (recommended)
 
 1. Add the marketplace and install the plugin (skill and server):
    ```bash
@@ -71,7 +75,7 @@ Use the Meridian Flow connector for my writing. First call space_open, leaving a
    codex mcp login meridian-flow
    ```
 
-### Option B: Add the MCP server directly
+#### Option B: Add the MCP server directly
 
 1. Add the MCP server:
    ```bash
@@ -83,9 +87,7 @@ Use the Meridian Flow connector for my writing. First call space_open, leaving a
    ```
 3. (Optional) Copy `skills/meridian-flow/SKILL.md` from this repo into your Codex skills directory.
 
----
-
-## OpenCode
+### OpenCode
 
 Add `meridian-flow` to `opencode.json` (project or `~/.config/opencode/opencode.json`):
 
@@ -102,9 +104,7 @@ Add `meridian-flow` to `opencode.json` (project or `~/.config/opencode/opencode.
 
 OpenCode starts the browser OAuth flow automatically the first time it connects.
 
----
-
-## Antigravity
+### Antigravity
 
 1. Install the plugin (skill and server):
    ```bash
@@ -112,9 +112,7 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
    ```
 2. In `agy`, open `/plugin`, expand **meridian-flow** under **Installed**, and choose **Sign in**.
 
----
-
-## Pi
+### Pi
 
 Pi's package carries the skill; add the server beside it. `pi mcp add` adds it for every folder you open Pi in:
 
@@ -124,9 +122,7 @@ pi mcp add meridian-flow --url https://studio.meridian-flow.com/mcp
 pi mcp login meridian-flow
 ```
 
----
-
-## Meridian or Mars
+### Meridian or Mars
 
 If you manage your agents with [Meridian](https://github.com/haowjy/meridian-cli) or [Mars](https://github.com/haowjy/mars-agents), install the plugin once in each project folder you write from. Name the apps you use: Meridian runs only the apps a project links.
 
