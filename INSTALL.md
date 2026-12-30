@@ -1,9 +1,19 @@
-# Install Meridian Flow in Your Coding Agent
+# Install Meridian Flow in Claude or Your Coding Agent
 
-This guide connects your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
+This guide connects Claude.ai, Claude Desktop or your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
 
 - **MCP endpoint:** `https://studio.meridian-flow.com/mcp`
 - **Auth:** Browser OAuth (no API key to copy). Requires a Meridian Flow account.
+
+---
+
+## Claude.ai and Claude Desktop
+
+1. In the sidebar, open **Plugins** (or **Customize** → **Plugins**), then **Add** → **Add marketplace** → **Add from a repository**.
+2. Enter `haowjy/meridian-flow-plugin`, leave **Sync automatically** on, and choose **Sync**.
+3. Open **Meridian flow** and choose **Add**. Sign in when Claude asks. If the **Meridian Flow** connector on the plugin's page doesn't say **Connected**, connect it there.
+
+If you sign in to Claude Code with the same account, the plugin reaches it too.
 
 ---
 
@@ -161,7 +171,7 @@ agy mcp add meridian-flow "https://studio.meridian-flow.com/mcp?agents=flow"
 pi mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
 ```
 
-In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it and add the server directly. Removing the plugin also removes the skill, so copy `skills/meridian-flow/SKILL.md` back into the app's skills folder, as Option B does.
+In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude.ai, Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it and add the server directly. Removing the plugin also removes the skill, so copy `skills/meridian-flow/SKILL.md` back into the app's skills folder, as Option B does.
 
 ### Permissions for each agent
 

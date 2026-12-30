@@ -1,6 +1,6 @@
 # Meridian Flow Plugin
 
-Connect Claude Code, Codex, OpenCode, Antigravity, Pi, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
+Connect Claude.ai, Claude Code, Codex, OpenCode, Antigravity, Pi, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
 
 ## Quick setup
 
@@ -16,4 +16,4 @@ Your app gets your Space's starting Agent and its writing skills. To let it star
 
 - **Remote MCP server (`.mcp.json`)**: Connects to `https://studio.meridian-flow.com/mcp` using Streamable HTTP + OAuth.
 - **Meridian Flow skill (`skills/meridian-flow/SKILL.md`)**: Has every session and subagent open a Space first (checking `meridian.toml`), under its own agent name so it gets that Agent's permissions.
-- **Plugin manifest (`.claude-plugin/`)**: One-step install for Claude Code, Codex and Antigravity; Mars and Meridian read it too.
+- **Plugin manifest (`.claude-plugin/`)**: One-step install for Claude.ai, Claude Code, Codex and Antigravity; Mars and Meridian read it too.
