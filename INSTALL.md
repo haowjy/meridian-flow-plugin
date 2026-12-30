@@ -55,14 +55,13 @@ Agents that work in a folder on your computer, from a terminal or their desktop 
    ```bash
    claude mcp add --transport http meridian-flow https://studio.meridian-flow.com/mcp
    ```
-2. Install the skill (optional, recommended) by copying `skills/meridian-flow/SKILL.md` from this repo to `~/.claude/skills/meridian-flow/SKILL.md`.
-3. Run `/mcp` in Claude Code to approve access in your browser.
+2. Run `/mcp` in Claude Code to approve access in your browser.
 
 ### Codex
 
 #### Option A: Install as a plugin (recommended)
 
-1. Add the marketplace and install the plugin (skill and server):
+1. Add the marketplace and install the plugin:
    ```bash
    codex plugin marketplace add haowjy/meridian-flow-plugin
    codex plugin add meridian-flow@meridian-flow-plugin
@@ -82,7 +81,6 @@ Agents that work in a folder on your computer, from a terminal or their desktop 
    ```bash
    codex mcp login meridian-flow
    ```
-3. (Optional) Copy `skills/meridian-flow/SKILL.md` from this repo into your Codex skills directory.
 
 ### OpenCode
 
@@ -103,7 +101,7 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ### Antigravity
 
-1. Install the plugin (skill and server):
+1. Install the plugin:
    ```bash
    agy plugin install https://github.com/haowjy/meridian-flow-plugin
    ```
@@ -111,10 +109,9 @@ OpenCode starts the browser OAuth flow automatically the first time it connects.
 
 ### Pi
 
-Pi's package carries the skill; add the server beside it. `pi mcp add` adds it for every folder you open Pi in:
+`pi mcp add` adds the server for every folder you open Pi in:
 
 ```bash
-pi install git:github.com/haowjy/meridian-flow-plugin
 pi mcp add meridian-flow --url https://studio.meridian-flow.com/mcp
 pi mcp login meridian-flow
 ```
@@ -132,7 +129,7 @@ mars init --link claude,codex
 mars add haowjy/meridian-flow-plugin
 ```
 
-The apps you can link are `claude`, `codex`, `opencode`, `agy` (Antigravity) and `pi`; add one later with `mars link <app>` (or `meridian mars link <app>`). The output lists a file for each app, such as `.mcp.json (MCP servers, .claude)`. If it lists none, the project links no app yet. Sessions that Meridian starts get the skill and the server too.
+The apps you can link are `claude`, `codex`, `opencode`, `agy` (Antigravity) and `pi`; add one later with `mars link <app>` (or `meridian mars link <app>`). The output lists a file for each app, such as `.mcp.json (MCP servers, .claude)`. If it lists none, the project links no app yet. Sessions that Meridian starts get the server too.
 
 If you already connected Meridian Flow in an app with one of the sections above, remove that first, or the app can keep the old connection beside, or instead of, this one:
 
@@ -178,21 +175,15 @@ codex mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=f
 # Antigravity (then sign in: /mcp → meridian-flow → Authenticate)
 agy mcp add meridian-flow "https://studio.meridian-flow.com/mcp?agents=flow"
 
-# Pi (replaces the server you added; the package keeps the skill)
+# Pi (replaces the server you added)
 pi mcp add meridian-flow --url "https://studio.meridian-flow.com/mcp?agents=flow"
 ```
 
-In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude.ai, Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it and add the server directly. Removing the plugin also removes the skill, so copy `skills/meridian-flow/SKILL.md` back into the app's skills folder, as Option B does.
+In OpenCode, put the same address in `url`. With Meridian or Mars, see [Meridian or Mars](#meridian-or-mars). Replies it starts in Flow use your Flow credits or your own provider key. Connect one address or the other: with both, your agent sees every tool twice. The Claude.ai, Claude Code, Codex and Antigravity plugins connect to the standard address, so remove the plugin if you installed it and add the server directly.
 
 ### Permissions for each agent
 
-The skill has each of your agents open the Space under its own name. If the Space has an Agent by that name, Flow applies that Agent's settings: `explorer` can't edit, and when `reader-sim` (a first-time reader) reads a chapter, the comments in it are left out. It can still find them by searching, and open your story notes, so tell it what to read. An agent with no match can use every tool.
-
-If your subagents don't load skills, add this to `AGENTS.md` (or `CLAUDE.md`) in the folder they run in:
-
-```markdown
-Before working on the story, load the `meridian-flow` skill and follow it, in every session and subagent.
-```
+When your app starts a subagent, it tells it which of the Space's Agents to open as, and the subagent gets that Agent's settings: `explorer` can't edit, and `reader-sim` (a first-time reader) isn't shown the comments in a chapter. It can still find them by searching, and open your story notes, so tell it what to read. A chat can also switch to another Agent without starting over. Meridian Flow tells your app all of this when it connects, so there's no skill to install.
 
 ---
 
