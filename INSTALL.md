@@ -1,6 +1,6 @@
 # Install Meridian Flow in Claude or Your Coding Agent
 
-This guide connects Claude.ai, Claude Desktop or your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
+This guide connects Claude.ai, Claude Desktop, Gemini or your coding agent to [Meridian Flow](https://studio.meridian-flow.com) over Streamable HTTP MCP with browser OAuth sign-in.
 
 - **MCP endpoint:** `https://studio.meridian-flow.com/mcp`
 - **Auth:** Browser OAuth (no API key to copy). Requires a Meridian Flow account.
@@ -104,6 +104,23 @@ Pi's package carries the skill; add the server beside it. `pi mcp add` adds it f
 pi install git:github.com/haowjy/meridian-flow-plugin
 pi mcp add meridian-flow --url https://studio.meridian-flow.com/mcp
 pi mcp login meridian-flow
+```
+
+---
+
+## Gemini
+
+![Gemini's Connectors page with the four steps circled](docs/images/gemini-connect.png)
+
+1. In Gemini's left sidebar, open **Connectors** (1).
+2. Choose **+ Custom** (2).
+3. Paste `https://studio.meridian-flow.com/mcp` into **MCP Server URL** (3).
+4. Choose **Next** (4), then sign in to Meridian Flow.
+
+Gemini doesn't load the Meridian Flow skill, so paste this at the start of each chat:
+
+```text
+Use the Meridian Flow connector for my writing. First call space_open, leaving agent out, for the Space I name (or call space_list and ask me which one). Pass the chat it returns on every other Meridian Flow call, and follow the guide that comes with it. Read and change my story with the Meridian Flow tools, not in local files.
 ```
 
 ---
