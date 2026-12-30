@@ -1,6 +1,6 @@
 # Meridian Flow Plugin
 
-Connect Claude Code, Codex, OpenCode, Antigravity, Pi, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
+Connect Claude.ai, Claude Code, Codex, OpenCode, Antigravity, Pi, or any remote MCP client to your [Meridian Flow](https://www.meridian-flow.com/) Spaces over OAuth — no API key to copy.
 
 ## Quick setup
 

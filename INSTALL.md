@@ -7,6 +7,16 @@ This guide connects your coding agent to [Meridian Flow](https://studio.meridian
 
 ---
 
+## Claude.ai and Claude Desktop
+
+1. In the sidebar, open **Plugins** (or **Customize** → **Plugins**), then **Add** → **Add marketplace** → **Add from a repository**.
+2. Enter `haowjy/meridian-flow-plugin`, leave **Sync automatically** on, and choose **Sync**.
+3. Open **Meridian flow** and choose **Add**. Sign in when Claude asks.
+
+If you connected Meridian Flow earlier as a custom connector, remove that connector, or Claude sees every tool twice.
+
+---
+
 ## Claude Code
 
 ### Option A: Install as a plugin (recommended)

@@ -1,5 +1,6 @@
 {
   "name": "meridian-flow-plugin",
+  "description": "Meridian Flow for Claude and other AI apps: read and edit your Meridian Flow Spaces over MCP.",
   "owner": {
     "name": "Meridian Flow"
   },
@@ -7,7 +8,7 @@
     {
       "name": "meridian-flow",
       "source": "./",
-      "description": "Connect your coding agent to Meridian Flow Spaces over MCP."
+      "description": "Read and edit documents in your Meridian Flow Spaces over MCP."
     }
   ]
 }
